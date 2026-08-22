@@ -1,8 +1,8 @@
- # Lab Semana 1 - <Titanic dataset>
- - Persona A: <Juan Donoso>
- - Persona B: <Daniel Pozo>
+ # Lab Semana 1 -   Titanic dataset
+ - Persona A: Juan Donoso
+ - Persona B: Daniel Pozo
  - Dataset: <https://www.kaggle.com/datasets/brendan45774/test-file>
- - Tarea: <clasificacion>   Variable objetivo: <Survived>
+ - Tarea: clasificacion  Variable objetivo: Survived
  
 ## Como correr
  
