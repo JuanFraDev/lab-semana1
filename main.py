@@ -1,7 +1,7 @@
 import kagglehub
 from pathlib import Path
 
-from src.carga import cargar, reporte_nulos
+from src.carga import cargar, reporte_nulos, limpiar
 
 
 # Se recurre a las librerías de Kaggle para traer el dataset
@@ -48,3 +48,22 @@ print(df["Age"].mean())
 
 print("\nMediana:")
 print(df["Age"].median())
+
+# Aplicar limpieza
+df_limpio = limpiar(df)
+
+
+print("\n===== DIMENSIONES DESPUÉS DE LIMPIAR =====")
+print(df_limpio.shape)
+
+
+print("\n===== REPORTE DE NULOS DESPUÉS DE LIMPIAR =====")
+print(reporte_nulos(df_limpio))
+
+
+print("\n===== FILAS DUPLICADAS DESPUÉS DE LIMPIAR =====")
+print(df_limpio.duplicated().sum())
+
+
+print("\n===== PRIMERAS 5 FILAS DEL DATASET LIMPIO =====")
+print(df_limpio.head())
