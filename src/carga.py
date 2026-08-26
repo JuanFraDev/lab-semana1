@@ -3,6 +3,7 @@ import numpy as np
 from pathlib import Path
 import kagglehub
 
+
 # 1. CARGAR
 def cargar(url, na_values=None):
     """
@@ -14,6 +15,7 @@ def cargar(url, na_values=None):
     df = pd.read_csv(url, na_values=na_values)
     return df
 
+
 # 2. REPORTE DE NULOS
 def reporte_nulos(df):
     """
@@ -23,17 +25,17 @@ def reporte_nulos(df):
 
     Ordenado de mayor a menor porcentaje.
     """
-    reporte = pd.DataFrame({
-        "nulos": df.isnull().sum(),
-        "porcentaje_nulos": (df.isnull().sum() / len(df)) * 100
-    })
-
-    reporte = reporte.sort_values(
-        by="porcentaje_nulos",
-        ascending=False
+    reporte = pd.DataFrame(
+        {
+            "nulos": df.isnull().sum(),
+            "porcentaje_nulos": (df.isnull().sum() / len(df)) * 100,
+        }
     )
 
+    reporte = reporte.sort_values(by="porcentaje_nulos", ascending=False)
+
     return reporte
+
 
 # 3. LIMPIEZA DEL DF
 def limpiar(df):
@@ -47,9 +49,7 @@ def limpiar(df):
     df = df.drop_duplicates()
 
     # 3. Limpiar columnas de texto
-    columnas_texto = df.select_dtypes(
-        include=["object", "string"]
-    ).columns
+    columnas_texto = df.select_dtypes(include=["object", "string"]).columns
 
     for columna in columnas_texto:
         df[columna] = df[columna].str.strip().str.lower()
@@ -60,9 +60,7 @@ def limpiar(df):
     # 5. Completar Age con su mediana
     # Age tiene 20.57 % de nulos.
     # La mediana (27) es más robusta que la media (30.27)
-    df["Age"] = df["Age"].fillna(
-        df["Age"].median()
-    )
+    df["Age"] = df["Age"].fillna(df["Age"].median())
 
     # 6. Eliminar la fila que tiene Fare nulo
     # Solo representa el 0.24 % de los registros
@@ -73,37 +71,27 @@ def limpiar(df):
 
     return df
 
+
 # 4. GUARDADO EN FORMATO PARQUET
 def guardar(df, ruta):
     # Crear la carpeta si todavía no existe
     ruta = Path(ruta)
-    ruta.parent.mkdir(
-        parents=True,
-        exist_ok=True
-    )
+    ruta.parent.mkdir(parents=True, exist_ok=True)
 
     # Guardar en formato Parquet
-    df.to_parquet(
-        ruta,
-        index=False
-    )
+    df.to_parquet(ruta, index=False)
+
 
 # EJECUTAR DESDE ESTE ARCHIVO
 if __name__ == "__main__":
-
     # Descargar dataset desde Kaggle
-    path = kagglehub.dataset_download(
-        "brendan45774/test-file"
-    )
+    path = kagglehub.dataset_download("brendan45774/test-file")
 
     # Archivo CSV dentro del dataset
     archivo_csv = Path(path) / "tested.csv"
 
     # Cargar
-    df = cargar(
-        archivo_csv,
-        na_values=["?", "", "NA", "N/A"]
-    )
+    df = cargar(archivo_csv, na_values=["?", "", "NA", "N/A"])
 
     print("\n===== REPORTE DE NULOS ORIGINAL =====")
     print(reporte_nulos(df))
@@ -118,10 +106,7 @@ if __name__ == "__main__":
     print(df_limpio.shape)
 
     # Guardar
-    guardar(
-        df_limpio,
-        "data/limpio.parquet"
-    )
+    guardar(df_limpio, "data/limpio.parquet")
 
     print("\nArchivo generado correctamente:")
     print("data/limpio.parquet")

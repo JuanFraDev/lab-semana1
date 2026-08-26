@@ -6,18 +6,13 @@ from src.carga import cargar, reporte_nulos, limpiar
 
 # Se recurre a las librerías de Kaggle para traer el dataset
 # obteniendo un path local temporal
-path = kagglehub.dataset_download(
-    "brendan45774/test-file"
-)
+path = kagglehub.dataset_download("brendan45774/test-file")
 
 # Se guarda la ruta completa del dataset en la variable
 archivo_csv = Path(path) / "tested.csv"
 
 # Se usa la primera función definida para crear el dataframe
-df = cargar(
-    archivo_csv,
-    na_values=["?", "", "NA", "N/A"]
-)
+df = cargar(archivo_csv, na_values=["?", "", "NA", "N/A"])
 
 # Se muestran diferentes caracterísitcas del dataframe
 # Importantes para tomar una futura desición frente a la limpieza de datos
