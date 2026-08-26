@@ -11,7 +11,9 @@
     uv run python main.py
  
 ## Hallazgos
- 
+## Hallazgos
+# - (A) Se ha hallado que el dataset presenta problemas de completitud concentrados principalmente en las variables `Cabin` y `Age`. `Cabin` contiene 327 valores nulos (78,23 % de los registros), por lo que se decidió eliminar esta variable debido a la limitada información disponible. `Age` presenta 86 valores nulos (20,57 %), que fueron completados utilizando la mediana (27 años en este caso) para evitar perder una proporción significativa de observaciones. Adicionalmente, `Fare` contiene un único valor nulo (0,24 %), cuya fila fue eliminada por representar una pérdida mínima del conjunto de datos. No se identificaron registros duplicados.
+
 ## Decisiones de limpieza
 
 # 1. Se decide eliminar por completo la columna "Cabin" ya que tiene el 78.23% de los datos nulos, por lo que la información disponible es insuficiente para realizar una imputación confiable. 
